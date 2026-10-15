@@ -1,0 +1,132 @@
+---
+###############################################################################
+# COUPON Tool General preferences
+###############################################################################
+
+General:
+  
+  JobName: 'panel-shear'
+  output_path: 'output'
+  Machine: 'MareNostrum5'
+  Cores: 112
+  QoS: 'gp_debug'
+  Account: 'bsc21'
+  Execution_timeHH: '02'
+  Project: 'DIDEAROT'
+  
+###############################################################################
+# Material properties
+###############################################################################
+
+Material:
+  kfl_mate: 'orthotropic'
+  kfl_dama: False
+   Elastic:
+    E11: 127.277e+3
+    E11c: 111.488e+3
+    E22: 9.239e+3
+    E22c: 9.859e+3
+    nu12: 0.302
+    nu23: 0.45     
+    G12: 4.826e+3 
+  Strength:
+    XT: 1996.0
+    YT: 64.0   
+    XC: 1397.0
+    YC: 268.0
+    SL: 114.0
+    YBT: 39.76
+    YBC: 633.82 
+  Energies:
+    GXT: 200.0
+    GXC: 55.0
+    GYT: 0.25  
+    GSL: 0.73 
+  Hygrothermal:
+    a11: 1.59e-7
+    a22: 2.88e-5
+    dT: 0.0
+    b11: 0.0
+    b22: 0.6
+  Other:
+    rho: 1.57e-9
+    ALPHA_O: 53.
+    fxT: 0.1
+    fgT: 0.4
+    fxC: 0.1
+    fgC: 0.001
+    muGSL: 0.0
+    mufXC: 0.0
+    Kplas: 0.088
+    Splas: 75.3
+  Cohesive:
+    rhoc: 1.3e-9
+    GIc: 0.25
+    GIIc: 0.73
+    tauI: 64.0
+    tauII: 114.0
+    etaBK: 2.76
+    Kp: 5.0e+4
+    mu: 0.0
+    nce: 3
+    
+###############################################################################
+# COUPON Generator preferences (COUPON_gen/src/COUPONgen.py)
+###############################################################################
+
+COUPON_gen:
+  Geometry: 'panel-shear'
+  Plate:
+    W: 32.1
+    L: 64.2
+  Layup:
+    tply: 0.188
+    tcoh: 1.0e-4
+    ori: [   -45,   45,     0,    90,     0,    45,   -45]
+    loc: ['OUT', 'INN', 'INN', 'INN', 'INN', 'INN', 'OUT']
+    clu: [    1,     1,     1,     1,     1,     1,     1]
+    d1max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d2max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d3max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d4max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d5max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d6max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    dcohmax: 1.0
+    
+  Other:
+    kfl_coh: False
+    kfl_coh_midplane: False
+
+###############################################################################
+# COUPONtool Mesher preferences (COUPON_mesher/src/COUPONmsh.py)
+###############################################################################
+
+COUPON_mesher:
+  gmshBinFile_path: "gmsh"
+  gmsh2alya_path: "gmsh2alya.pl"
+  kfl_zerothickness: False
+  integration: 'full'
+  order: 1
+  le: 0.5
+  leGlob: 1.0
+
+###############################################################################
+# COUPONtool Sol preferences (COUPON_solver/src/COUPONsol.py)
+###############################################################################
+
+COUPON_solver:
+  nlgeom: True
+  debug: True
+  ms: 1.0
+  dtmin: 3e-08
+  # Step-0: Initializations
+  t0: 0.0
+  # Step-1-2:
+  t1: 0.0
+  tf: 0.3e-3
+  ux: 0.0
+  uy: 4.0
+  uz: 0.0
+  vx: 0.0
+  vy: 0.0
+  vz: 0.0

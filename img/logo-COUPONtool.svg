@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1267.6234"
+   height="155.55176"
+   viewBox="0 0 1267.6234 155.55176"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="logo-COUPONtool.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.59219381"
+     inkscape:cx="723.58068"
+     inkscape:cy="223.74432"
+     inkscape:window-width="2347"
+     inkscape:window-height="1186"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg5" />
+  <title
+     id="title">COUPONtool logo</title>
+  <desc
+     id="desc">COUPON in navy with a hexahedral finite-element mesh pattern, tool in green, and the tagline Automated Pre-Process Framework for Large Design of Experiments.</desc>
+  <defs
+     id="defs1">
+    <pattern
+       xlink:href="#hexMesh"
+       id="pattern1"
+       patternTransform="translate(58)" />
+    <pattern
+       id="hexMesh"
+       width="34"
+       height="30"
+       patternUnits="userSpaceOnUse">
+      <rect
+         width="34"
+         height="30"
+         fill="#082B5C"
+         id="rect1" />
+      <path
+         d="M8.5 0 L25.5 0 L34 15 L25.5 30 L8.5 30 L0 15 Z"
+         fill="none"
+         stroke="#FFFFFF"
+         stroke-width="2.3"
+         id="path1" />
+    </pattern>
+    <style
+       id="style1">
+      .coupon {
+        font-family: &quot;Arial Black&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif;
+        font-size: 210px;
+        font-weight: 900;
+        letter-spacing: -7px;
+        fill: url(#hexMesh);
+      }
+      .tool {
+        font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif;
+        font-size: 210px;
+        font-weight: 400;
+        letter-spacing: -8px;
+        fill: #59C414;
+      }
+      .tagline-main {
+        font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif;
+        font-size: 47px;
+        font-weight: 400;
+        letter-spacing: 11px;
+        fill: #082B5C;
+      }
+      .tagline-accent {
+        font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif;
+        font-size: 46px;
+        font-weight: 400;
+        letter-spacing: 10px;
+        fill: #58B92A;
+      }
+    </style>
+  </defs>
+  <text
+     x="-9.9462891"
+     y="152.88574"
+     class="coupon"
+     id="text2"
+     style="fill:url(#pattern1)">COUPON</text>
+  <text
+     x="952.05371"
+     y="152.88574"
+     class="tool"
+     id="text3">tool</text>
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>COUPONtool logo</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

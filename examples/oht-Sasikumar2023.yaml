@@ -1,0 +1,118 @@
+---
+###############################################################################
+# COUPON Tool General preferences
+###############################################################################
+
+General:
+  
+  JobName: 'oht-Sasikumar2023'
+  output_path: 'output'
+  Machine: 'MareNostrum5'
+  Cores: 112
+  QoS: 'gp_debug'
+  Account: 'bsc21'
+  Execution_timeHH: '02'
+  Project: 'Sasikumar et al. 2023'
+  
+###############################################################################
+# Material properties
+###############################################################################
+
+Material:
+  
+  Elastic:
+    E11: 171.42e+3
+    E11c: 150.0e+3
+    E22: 9.08e+3
+    E22c: 9.08e+3
+    nu12: 0.32
+    nu23: 0.487           
+    G12: 5.29e+3 
+  Strength:
+    XT: 2323.5
+    YT: 62.3   
+    XC: 1200.1
+    YC: 253.7
+    SL: 92.3
+    YBT: 38.7
+    YBC: 600.0 
+  Energies:
+    GXT: 133.3
+    GXC: 61.0
+    GXCL: 100000.0 
+    GYT: 0.28  
+    GSL: 0.79 
+  Hygrothermal:
+    a11: -5.5e-6
+    a22: 2.58e-5
+    dT: 0.0
+    b11: 0.0
+    b22: 5.0e-3
+  Other:
+    rho: 1.6e-9
+    ALPHA_O: 53.
+    fxT: 0.4
+    fgT: 0.3
+    fxC: 0.2
+    fgC: 0.00061
+    muGSL: 0.0035
+    mufXC: 0.1
+    Kplas: 0.05
+    Splas: 66.9
+  Cohesive:
+    rhoc: 1.3e-9
+    GIc: 0.28
+    GIIc: 0.79
+    tauI: 62.3
+    tauII: 92.3
+    etaBK: 1.45
+    Kp: 1.0e+6
+    mu: 0.1
+    nce: 4
+    
+###############################################################################
+# COUPON Generator preferences (COUPON_gen/src/COUPONgen.py)
+###############################################################################
+
+COUPON_gen:
+  Geometry: 'open-hole'
+  Plate:
+    R: 1.0
+    W: 12.0
+    L: 24.0
+  Layup:
+    tply: 0.131
+    tcoh: 1.0e-2 
+    ori: [   45,    90,   -45,     0,    45,    90,   -45,     0,    45,    90,   -45,     0,     0,   -45,    90,    45,     0,   -45,    90,    45,     0,   -45,    90,    45]
+    loc: ['OUT', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'OUT']
+    clu: [    1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     2,     2,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1] 
+  Other:
+    kfl_coh: True
+    kfl_coh_midplane: False
+    kfl_gap: False
+    Kfl_mis: False
+
+###############################################################################
+# RVE Mesher preferences (RVE_mesher/src/RVEmsh.py)
+###############################################################################
+
+COUPON_mesher:
+  gmshBinFile_path: "gmsh"
+  gmsh2alya_path: "gmsh2alya.pl"
+  kfl_zerothickness: False
+  le: 0.131
+  leGlob: 2.5
+
+###############################################################################
+# RVE Sol preferences (RVE_solver/src/RVEsol.py)
+###############################################################################
+
+COUPON_solver:
+  nlgeom: True
+  debug: True
+  ms: 1.0
+  # Step-0: Initializations
+  t0: 0.0
+  # Step-1: 
+  tf: 1.35544e-03
+  prescribedDisplacement: 0.487959

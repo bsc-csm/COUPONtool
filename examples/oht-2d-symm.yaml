@@ -1,0 +1,67 @@
+---
+###############################################################################
+# COUPON Tool General preferences
+###############################################################################
+
+General:
+  
+  JobName: 'oht-2d-symm'
+  output_path: 'output'
+  Machine: 'MareNostrum5'
+  Cores: 14
+  QoS: 'gp_debug'
+  Account: 'bsc21'
+  Execution_timeHH: '02'
+  Project: 'DABsHPC'
+  
+###############################################################################
+# Material properties
+###############################################################################
+
+Material:
+  kfl_mate: 'isotropic'
+  kfl_dama: False
+  Elastic:
+    E: 200.0e+3
+    nu: 0.3
+    
+###############################################################################
+# COUPON Generator preferences (COUPON_gen/src/COUPONgen.py)
+###############################################################################
+
+COUPON_gen:
+  Geometry: 'open-hole-2dsymm'
+  Plate:
+    H: 150.0
+    L: 100.0
+    a: 10.0
+  Other:
+    dim: 2
+    
+###############################################################################
+# RVE Mesher preferences (COUPON_mesher/src/COUPONmsh.py)
+###############################################################################
+
+COUPON_mesher:
+  gmshBinFile_path: "/Applications/Gmsh.app/Contents/MacOS/gmsh"
+  gmsh2alya_path: "gmsh2alya.pl"
+  eltyp: 0     # 0=triangles; 1=quads; 
+  order: 3
+  le: 1.0
+  leGlob: 10.0
+
+###############################################################################
+# RVE Sol preferences (COUPON_solver/src/COUPONsol.py)
+###############################################################################
+
+COUPON_solver:
+  nlgeom: False
+  debug: True
+  # Step-0: Initializations
+  t0: 0.0
+  # Step-1: 
+  tf: 1.0
+  timeInc: 1.0
+  nsteps: 1
+  pressure: 100.0
+  vecto: True

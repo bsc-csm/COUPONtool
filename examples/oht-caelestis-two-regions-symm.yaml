@@ -1,0 +1,142 @@
+---
+###############################################################################
+# COUPON Tool General preferences
+###############################################################################
+
+General:
+  
+  JobName: 'OHT_symm_45-2'
+  output_path: 'output'
+  Machine: 'MareNostrum5'
+  Cores: 112
+  QoS: 'gp_debug'
+  Account: 'bsc21'
+  Execution_timeHH: '02'
+  Project: 'CAELESTIS'
+  
+###############################################################################
+# Material properties
+###############################################################################
+
+Material:
+  kfl_mate: 'orthotropic'
+  kfl_dama: True
+  Elastic:
+    E11: 184623.
+    E11c: 144136.
+    E22: 8780.61
+    E22c: 9.0127e+3
+    nu12: 0.2761
+    nu23: 0.45           
+    G12: 5373.03
+  Strength:
+    XT: 3325.83
+    YT: 50.9038   
+    XC: 1457.41
+    YC: 216.6939
+    SL: 69.281
+    YBT: 101.808   
+    YBC: 433.388
+  Energies:
+    GXT: 315.679
+    GXC: 100000.
+    GYT: 0.279  
+    GSL: 1.2105 
+  Hygrothermal:
+    a11: 1e-07 
+    a22: 3e-05 
+    dT: 0.0     
+    b11: 0.0     
+    b22: 0.005     
+  Other:
+    rho: 1.58e-9
+    ALPHA_O: 53.
+    fxT: 0.5605
+    fgT: 0.1141
+    fxC: 0.3093
+    fgC: 0.0006
+    muGSL: 0.0035
+    mufXC: 0.1
+    Kplas: 0.0169
+    Splas: 63.7675   
+  Cohesive:
+    rhoc: 1.3e-9
+    GIc: 0.2835
+    GIIc: 0.7935
+    G25c: 0.0
+    G50c: 0.0
+    G75c: 0.0
+    tauI: 50.9038
+    tauII: 69.281
+    etaBK: 1.5
+    Kp: 1.0e+5
+    mu: 0.2
+    nce: 3
+    
+###############################################################################
+# COUPON Generator preferences (COUPON_gen/src/COUPONgen.py)
+###############################################################################
+
+COUPON_gen:
+  Geometry: 'open-hole-two-regions-symm'
+  Plate:
+    R: 3.175
+    W: 32.1
+    L: 64.2
+    a: 3.21
+  Layup:
+    tply: 0.187
+    tcoh: 1.0e-3
+    ori: [   45,     0,     0,   -45,    90,    45,     0,    0,    -45,     0]
+    loc: ['OUT', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN']
+    clu: [    1,     2,     2,     1,     1,     1,     2,    2,      1,     2]
+    d1max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d2max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d3max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d4max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d5max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d6max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    dcohmax: 1.0
+    
+  Other:
+    kfl_coh: True
+    kfl_coh_midplane: False
+    kfl_sym: True
+    kfl_gap: False
+    kfl_mis: False
+    gapList: [[], ]
+    misList: [[], ]
+    
+###############################################################################
+# RVE Mesher preferences (COUPON_mesher/src/COUPONmsh.py)
+###############################################################################
+
+COUPON_mesher:
+  gmshBinFile_path: "gmsh"
+  gmsh2alya_path: "gmsh2alya.pl"
+  kfl_zerothickness: False
+  integration: 'reduced'
+  order: 1
+  le: 0.5
+  leGlob: 2.5
+
+###############################################################################
+# RVE Sol preferences (COUPON_solver/src/COUPONsol.py)
+###############################################################################
+
+COUPON_solver:
+  nlgeom: False
+  debug: True
+  ms: 1.0
+  dtmin: 3e-08
+  # Step-0: Initializations
+  t0: 0.0
+  # Step-1-2:
+  t1: 0.346953e-3
+  tf: 0.867382e-3
+  ux: 0.0
+  uy: 0.0
+  uz: 0.0
+  vx: 2500.
+  vy: 0.0
+  vz: 0.0

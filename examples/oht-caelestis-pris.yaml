@@ -1,0 +1,136 @@
+---
+###############################################################################
+# COUPON Tool General preferences
+###############################################################################
+
+General:
+
+  JobName: 'oht-caelestis-pris'
+  output_path: 'output'
+  Machine: 'MareNostrum5'
+  Cores: 112
+  QoS: 'gp_debug'
+  Account: 'bsc21'
+  Execution_timeHH: '02'
+  Project: 'CAELESTIS'
+
+###############################################################################
+# Material properties
+###############################################################################
+
+Material:
+  kfl_mate: 'orthotropic'
+  kfl_dama: True
+  Elastic:
+    E11: 141.60e+3
+    E11c: 134.54e+3
+    E22: 7.70e+3
+    E22c: 9.01e+3
+    nu12: 0.34
+    nu23: 0.48
+    G12: 4.28e+3
+  Strength:
+    XT: 2212.9
+    YT: 38.0
+    XC: 1109.66
+    YC: 172.94
+    SL: 97.5
+    YBT: 39.77   # Assumed
+    YBC: 633.82  # Assumed
+  Energies:
+    GXT: 322.00
+    GXC: 105.67
+    GYT: 0.734
+    GSL: 1.1434
+  Hygrothermal:
+    a11: 1.59e-7 # Assumed
+    a22: 2.88e-5 # Assumed
+    dT: 0.0      # Assumed
+    b11: 0.0     # Assumed
+    b22: 0.5     # Assumed
+  Other:
+    rho: 1.6e-9
+    ALPHA_O: 53.
+    fxT: 0.11
+    fgT: 0.366
+    fxC: 0.09
+    fgC: 0.12
+    muGSL: 0.0
+    mufXC: 0.0
+    Kplas: 0.088  # Assumed
+    Splas: 37.0   # Calculated
+  Cohesive:
+    rhoc: 1.3e-9
+    GIc: 0.734
+    GIIc: 1.1434
+    G25c: 0.859
+    G50c: 0.736
+    G75c: 1.001
+    tauI: 38.0
+    tauII: 97.5
+    etaBK: 1.5
+    Kp: 1.0e+5
+    mu: 0.0
+    nce: 3
+
+###############################################################################
+# COUPON Generator preferences (COUPON_gen/src/COUPONgen.py)
+###############################################################################
+
+COUPON_gen:
+  Geometry: 'open-hole'
+  Dimension: 3
+  Plate:
+    R: 3.0
+    W: 36.0
+    L: 54.0
+  Layup:
+    tply: 0.183
+    tcoh: 1.0e-4
+    #ori: [   45,    90,   -45,     0,    45,    90,   -45,     0,    45,    90,   -45,     0,     0,   -45,    90,    45,     0,   -45,    90,    45,     0,   -45,    90,    45]
+    ori: [   -45,    0,    45,    90,   -45,     0,    45,    90,   -45,     0,    45,    90,    90,    45,     0,   -45,    90,    45,     0,   -45,    90,    45,     0,   -45]
+    loc: ['OUT', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'INN', 'OUT']
+    clu: [    1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     2,     2,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1,     1]
+    d1max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d2max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d3max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d4max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d5max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    d6max: [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    dcmax: 1.0
+  Other:
+    Regions: 1
+    kfl_coh: True
+    kfl_coh_midplane: False
+    kfl_symm: False
+    kfl_gap: False
+    kfl_mis: False
+    gapList: [[],]
+    misList: [[],]
+
+###############################################################################
+# COUPON Mesher preferences (COUPON_mesher/src/COUPONmsh.py)
+###############################################################################
+
+COUPON_mesher:
+  gmshBinFile_path: "gmsh"
+  gmsh2alya_path: "gmsh2alya.pl"
+  kfl_zerothickness: False
+  le: 0.366
+  leGlob: 2.5
+
+###############################################################################
+# COUPON Sol preferences (COUPON_solver/src/COUPONsol.py)
+###############################################################################
+
+COUPON_solver:
+  debug: True
+  nlgeom: False
+  TimeIntegration: 'Explicit'
+  freq: 1000
+  ms: 2.0
+  # Step-0: Initializations
+  t0: 0.0
+  # Step-1: Loading up to failure
+  tf: 1.0e-03
+  ux: 0.7
